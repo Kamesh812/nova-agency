@@ -4,7 +4,7 @@
 // listens to browser events. Everything else on the page can stay on the server.
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { navLinks } from "@/lib/data";
 import { Container } from "@/components/ui/Container";
@@ -136,7 +136,7 @@ export function Navbar() {
       {/* Mobile menu panel. AnimatePresence lets it animate out before unmounting. */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
+          <m.div
             id={MENU_ID}
             initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -147,7 +147,7 @@ export function Navbar() {
             <Container className="flex min-h-full flex-col justify-between pt-8 pb-10">
               <ul className="flex flex-col gap-2">
                 {navLinks.map((link, index) => (
-                  <motion.li
+                  <m.li
                     key={link.href}
                     initial={reduceMotion ? false : { opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -160,7 +160,7 @@ export function Navbar() {
                     >
                       {link.label}
                     </a>
-                  </motion.li>
+                  </m.li>
                 ))}
               </ul>
 
@@ -174,7 +174,7 @@ export function Navbar() {
                 Start a project
               </ButtonLink>
             </Container>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>
