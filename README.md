@@ -2,8 +2,8 @@
 
 A single-page website for **NOVA Studio**, a fictional digital creative agency, built for a Next.js Developer Internship assignment.
 
-- **Live site:** _add your Vercel URL here_
-- **Repository:** _add your GitHub URL here_
+- **Live site:** https://nova-agency-mauve.vercel.app
+- **Repository:** https://github.com/Kamesh812/nova-agency
 
 ## Tech stack
 
@@ -23,7 +23,7 @@ No other runtime dependencies. Form validation is hand-written TypeScript.
 Requires **Node.js 20.9+** and npm.
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/Kamesh812/nova-agency.git
 cd nova-agency
 npm install
 npm run dev        # http://localhost:3000
@@ -41,7 +41,7 @@ npm run dev        # http://localhost:3000
 
 | Name | Required | Purpose |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | In production | The live URL, e.g. `https://nova-agency.vercel.app`. Used for canonical and Open Graph URLs, `robots.txt` and `sitemap.xml`. Defaults to `http://localhost:3000`. |
+| `NEXT_PUBLIC_SITE_URL` | In production | The live URL, e.g. `https://nova-agency-mauve.vercel.app`. Used for canonical and Open Graph URLs, `robots.txt` and `sitemap.xml`. Defaults to `http://localhost:3000`. |
 
 ## Sections
 
