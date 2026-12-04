@@ -26,8 +26,11 @@ export function ProjectCard({ project }: ProjectCardProps) {
         src={image.src}
         alt={image.alt}
         fill
-        // Displayed width: a third of the grid on desktop, half on tablets.
-        sizes="(min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
+        // The real displayed width, so the browser downloads the smallest file
+        // that is sharp enough: the screen width minus the page margins and the
+        // gaps between cards. Three columns from 1024px (capped by the 1440px
+        // container), two from 640px, one on phones.
+        sizes="(min-width: 1440px) 440px, (min-width: 1024px) calc(33vw - 40px), (min-width: 640px) calc(50vw - 38px), calc(100vw - 40px)"
         className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05] group-focus-visible:scale-[1.05]"
       />
 
