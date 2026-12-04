@@ -43,6 +43,29 @@
   /* Load animation for the hero (pure CSS, so it does not wait for hydration) */
   --animate-rise: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 
+  /* Hero render: settles in, then drifts slowly (pure CSS, no JavaScript) */
+  --animate-hero-in: hero-in 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-hero-drift: hero-drift 14s ease-in-out infinite;
+
+  @keyframes hero-in {
+    from {
+      transform: scale(0.92);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes hero-drift {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-16px) rotate(2deg);
+    }
+  }
+
   @keyframes rise {
     from {
       opacity: 0;
