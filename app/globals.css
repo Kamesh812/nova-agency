@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/*
+ * Dark mode is class-based: `dark:` utilities apply when <html> has the
+ * `dark` class (set by the head script and the navbar toggle).
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * NOVA Studio design tokens.
+ * Tailwind v4 reads @theme and turns each token into utilities:
+ *   --color-cream  -> bg-cream, text-cream, border-cream ...
+ *   --font-display -> font-display
+ * Components only reference these tokens, never raw hex values,
+ * so the whole palette can be changed from this one file.
+ */
+@theme {
+  /* Palette: one ground, one ink, one accent */
+  --color-cream: #f7f5f0;
+  --color-sand: #ece8df; /* a tone step for surfaces, used instead of borders */
+  --color-ink: #171717;
+  --color-ink-soft: #4a4744; /* secondary notes only, never running text */
+  --color-ink-raised: #252322; /* card surface on the charcoal section */
+  --color-linen: #f5f2ec; /* services field: warm cream between the dark hero and Work */
+  --color-night: #111111; /* Work and footer: the deepest dark */
+  --color-peach: #ffbe9f; /* contact + footer panel: a light tint of the accent */
+  --color-apricot: #f3c5ae; /* about section */
+  --color-accent: #f15a29; /* coral orange */
+
+  /* Dark mode: deep warm tones that replace the light sections */
+  --color-coal: #141210; /* page background */
+  --color-dusk: #1c1a17; /* services */
+  --color-ember: #2a1912; /* about and the contact band: a dark echo of the peach */
+  --color-error-light: #ff8a7a; /* form errors on dark backgrounds, 7:1 on ember */
+  --color-error: #b3261e; /* form errors: distinct from the brand orange, 6:1 on cream */
+
+  /* Typefaces come from next/font variables set in app/layout.tsx */
+  --font-display: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-wide: var(--font-archivo), ui-sans-serif, system-ui, sans-serif; /* hero headline */
+  --font-round: var(--font-poppins), ui-sans-serif, system-ui, sans-serif; /* contact title */
+
+  /* Load animation for the hero (pure CSS, so it does not wait for hydration) */
+  --animate-rise: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Sticky navbar height, so anchor targets are not hidden under it */
+    scroll-padding-top: 5rem;
+  }
+
+  /* The colour behind the page: used for the gap around the Contact letters */
+  :root {
+    --page-bg: var(--color-cream);
+  }
+
+  .dark {
+    --page-bg: var(--color-coal);
+    color-scheme: dark; /* dark scrollbars and form controls */
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+
+  .dark body {
+    @apply bg-coal text-cream;
+  }
+
+  ::selection {
+    @apply bg-accent text-ink;
+  }
+
+  /* One visible focus style for every interactive element */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* Respect the visitor's OS setting: keep content, drop the travel */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
