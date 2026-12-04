@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, DM_Sans, Instrument_Serif, Poppins } from "next/font/google";
 import { siteConfig } from "@/lib/data";
 import { themeScript } from "@/lib/theme-script";
+import { scrollScript } from "@/lib/scroll-script";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import "./globals.css";
 
@@ -91,8 +92,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        {/* Applies a saved dark-mode choice before the first paint (no flash) */}
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Before the first paint: apply a saved dark-mode choice (no flash) and
+            make every fresh load start at the top of the page */}
+        <script dangerouslySetInnerHTML={{ __html: `${themeScript};${scrollScript}` }} />
       </head>
       <body className="min-h-dvh">
         <a
