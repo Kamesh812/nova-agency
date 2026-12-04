@@ -76,12 +76,9 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-// Browser UI colour (mobile address bar), following the OS light/dark setting
+// Browser UI colour (mobile address bar): the site starts in light mode
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f5f0" },
-    { media: "(prefers-color-scheme: dark)", color: "#141210" },
-  ],
+  themeColor: "#f7f5f0",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -94,7 +91,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        {/* Applies the saved or system theme before the first paint (no flash) */}
+        {/* Applies a saved dark-mode choice before the first paint (no flash) */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-dvh">
