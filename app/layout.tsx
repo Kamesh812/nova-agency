@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, DM_Sans, Instrument_Serif, Poppins } from "next/font/google";
 import { siteConfig } from "@/lib/data";
 import { themeScript } from "@/lib/theme-script";
+import { MotionProvider } from "@/components/ui/MotionProvider";
 import "./globals.css";
 
 // next/font downloads the fonts at build time and serves them from our own
@@ -103,7 +104,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );
