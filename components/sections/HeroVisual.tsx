@@ -47,7 +47,12 @@ export function HeroVisual() {
             fill
             preload // load early: it is the main visual of the first screen
             placeholder="blur"
-            sizes="(min-width: 768px) 64vw, 120vw"
+            // Rendered at 64vw (max 920px) from tablet up. On phones the box is
+            // 120vw but faded at the edges and at 60% opacity, so a full-screen
+            // width is plenty.
+            sizes="(min-width: 768px) min(64vw, 920px), 100vw"
+            // Decorative, masked and partly transparent: a lower quality is invisible
+            quality={60}
             className="object-cover"
           />
         </motion.div>
