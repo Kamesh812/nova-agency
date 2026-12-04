@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
+    // Put the (small) stylesheet inside the HTML instead of a separate file,
+    // so it no longer blocks the first render with an extra request.
+    inlineCss: true,
   },
   // Image optimisation: serve AVIF (usually 20–30% smaller than WebP) to
   // browsers that support it, WebP to the rest. `qualities` lists the quality
