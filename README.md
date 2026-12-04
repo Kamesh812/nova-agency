@@ -108,7 +108,7 @@ public/images/          Optimised WebP/JPEG photos: hero, services, portfolio, a
 
 ## Dark mode
 
-- **Toggle:** the sun/moon button in the navbar. The first visit follows the operating system's setting; after that the visitor's choice is saved in `localStorage`.
+- **Toggle:** the sun/moon button in the navbar. The site always starts in light mode; dark mode turns on only when the visitor picks it, and that choice is saved in `localStorage` for their next visit.
 - **No flash of the wrong theme:** a tiny inline script in `<head>` (`lib/theme-script.ts`) adds the `dark` class to `<html>` before the page is painted.
 - **How it is styled:** Tailwind's `dark:` variant is set to the `dark` class (`@custom-variant` in `globals.css`). Hero, Work and Footer are already dark and do not change. Services, About and Contact switch to deep warm tones (`dusk`, `ember`, `coal`), and the coral accent stays the same.
 - **Reading the theme in React:** `useIsDark()` in `lib/theme.ts` uses `useSyncExternalStore` to watch the class on `<html>`. The server renders the light state, so there is no hydration mismatch.
