@@ -13,7 +13,7 @@ A single-page website for **NOVA Studio**, a fictional digital creative agency, 
 | React | 19.3 | UI components |
 | TypeScript | 5 (strict) | Type-safe props, data and form results |
 | Tailwind CSS | 4.3 | Styling with design tokens defined in CSS (`@theme`) |
-| Framer Motion | 14 | Hero illustration, mobile menu and scroll-reveal animations |
+| Framer Motion | 14 | Mobile menu, scroll-reveal and contact-title animations (lazy `LazyMotion` build) |
 | Lucide React | 1.87 | Icons |
 
 No other runtime dependencies. Form validation is hand-written TypeScript.
@@ -79,11 +79,12 @@ app/
   icon.svg, opengraph-image.jpg   Favicon and social sharing image
 components/
   layout/               Navbar (client), Footer
-  sections/             Hero, HeroVisual (client), Services, Portfolio, About,
+  sections/             Hero, HeroVisual, Services, Portfolio, About,
                         Contact, ContactTitle (client), ContactForm (client)
   ui/                   Container, ButtonLink, Logo, SectionHeading,
                         ServiceCard, ProjectCard, Reveal (client),
-                        ThemeToggle (client)
+                        ThemeToggle (client),
+                        MotionProvider (client)
 lib/
   data.ts               All site content as typed arrays and objects
   validation.ts         Contact form rules shared by browser and server
@@ -96,13 +97,14 @@ public/images/          Optimised WebP/JPEG photos: hero, services, portfolio, a
 
 ## Key decisions
 
-- **Server Components by default.** Only six components run in the browser: `Navbar` (menu and scroll state), `ThemeToggle` (dark mode), `HeroVisual`, `Reveal` and `ContactTitle` (animation) and `ContactForm` (form state). Everything else is rendered to HTML on the server, which keeps the JavaScript bundle small.
+- **Server Components by default.** Only a few components run in the browser: `Navbar` (menu and scroll state), `ThemeToggle` (dark mode), `Reveal` and `ContactTitle` (animation), `ContactForm` (form state) and `MotionProvider`. Everything else is rendered to HTML on the server, which keeps the JavaScript bundle small.
 - **Content separate from components.** Services, projects, principles and navigation live in `lib/data.ts`. Cards receive one typed object as a prop and only display it, so adding a project means adding data, not JSX.
 - **Design tokens in one place.** Colours and fonts are declared once in `globals.css` with Tailwind v4's `@theme`, so components use `bg-cream`, `text-ink` and `bg-accent` instead of raw hex values.
 - **Accessible colour choices.** White on the orange accent is only about 3:1, so buttons use charcoal on orange (about 5.3:1) on hover, and form errors use a separate red.
 - **Fonts with `next/font`.** Instrument Serif (logo, mobile menu and footer email), DM Sans (body and section headings), Archivo (hero headline at 125% width, Work heading and the About wordmark at 62%) and Poppins 800 (contact title) are self-hosted at build time: no request to Google from the visitor's browser and no layout shift.
-- **Images with `next/image`.** Fixed frames (16:10 in the service cards, square in the portfolio) with `object-cover`, responsive `sizes`, a blur placeholder on the hero render and lazy loading below the fold; Next.js serves resized WebP/AVIF versions.
-- **Motion that respects users.** Hero text uses a CSS animation (it does not wait for JavaScript); other motion uses Framer Motion. Everything is disabled under `prefers-reduced-motion`.
+- **Images with `next/image`.** Fixed frames (16:10 in the service cards, square in the portfolio) with `object-cover`, `sizes` that match each image's real displayed width, a blur placeholder on the hero render and lazy loading below the fold. `next.config.ts` turns on AVIF (about 40% smaller than WebP for these photos), and the decorative hero render uses quality 60.
+- **Lean motion.** The hero text and the hero render's scale-in and drift are pure CSS animations: they run on the compositor and need no JavaScript, so the hero is a Server Component. The remaining animations use Framer Motion's lazy build (`LazyMotion` with `domAnimation` and the small `m` component), about half the size of the full library. Everything is disabled under `prefers-reduced-motion`.
+- **Inlined CSS.** `experimental.inlineCss` puts the small stylesheet into the HTML, so it does not block the first render with a separate request.
 
 ## Dark mode
 
