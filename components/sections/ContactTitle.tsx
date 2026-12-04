@@ -3,7 +3,7 @@
 // Client Component: the letters animate in when they scroll into view and
 // react to the mouse, which needs Framer Motion in the browser.
 
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 
 /**
  * Each letter is placed by hand inside a box with a fixed 2.8:1 ratio:
@@ -51,7 +51,7 @@ export function ContactTitle() {
 
       <span aria-hidden="true">
         {LETTERS.map((letter, index) => (
-          <motion.span
+          <m.span
             key={index}
             className={letterClass}
             style={{
@@ -67,10 +67,10 @@ export function ContactTitle() {
             whileHover={reduce ? undefined : { rotate: 0, scale: 1.05 }}
           >
             {letter.char}
-          </motion.span>
+          </m.span>
         ))}
 
-        <motion.span
+        <m.span
           className={`${letterClass} normal-case`}
           style={{ left: "26%", top: "57%", fontSize: "15cqw" }}
           initial={reduce ? false : { opacity: 0, scale: 0.6 }}
@@ -79,7 +79,7 @@ export function ContactTitle() {
           transition={{ type: "spring", stiffness: 160, damping: 12, delay: 0.5 }}
         >
           us
-        </motion.span>
+        </m.span>
       </span>
     </h2>
   );
