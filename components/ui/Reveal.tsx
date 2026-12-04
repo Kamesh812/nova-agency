@@ -5,7 +5,7 @@
 // a server component can render a client component and pass children to it.
 
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 
 type RevealProps = {
   children: ReactNode;
@@ -18,7 +18,7 @@ export function Reveal({ children, delay = 0, className }: RevealProps) {
   const reduce = useReducedMotion();
 
   return (
-    <motion.div
+    <m.div
       className={className}
       // With reduced motion, `initial={false}` renders the final state directly.
       initial={reduce ? false : { opacity: 0, y: 24 }}
@@ -28,6 +28,6 @@ export function Reveal({ children, delay = 0, className }: RevealProps) {
       transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
